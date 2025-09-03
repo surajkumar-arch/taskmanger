@@ -1,0 +1,7 @@
+
+@tailwind base; @tailwind components; @tailwind utilities;
+body { @apply bg-slate-50 text-slate-900 antialiased; }
+.header { @apply bg-white shadow p-3; }
+.card { @apply bg-white rounded p-4 shadow; }
+.btn { @apply bg-sky-600 text-white px-3 py-1 rounded; }
+.input { @apply border rounded px-3 py-2 w-full; }

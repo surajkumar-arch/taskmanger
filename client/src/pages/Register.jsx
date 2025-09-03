@@ -1,0 +1,5 @@
+
+import React,{useState} from 'react'; import api from '../services/http'; import { useNavigate } from 'react-router-dom'; import { useAuth } from '../services/auth';
+export default function Register(){ const nav = useNavigate(); const { login } = useAuth(); const [name,setName]=useState('New'); const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const submit=async e=>{ e.preventDefault(); const r = await api.post('/auth/register',{ name,email,password }); login(r.data.token, r.data.user); nav('/'); };
+  return (<div className="card" style={{maxWidth:420,margin:'40px auto'}}><h3>Register</h3><form onSubmit={submit} style={{display:'grid',gap:8}}><input className="input" value={name} onChange={e=>setName(e.target.value)} /><input className="input" value={email} onChange={e=>setEmail(e.target.value)} /><input className="input" type="password" value={password} onChange={e=>setPassword(e.target.value)} /><button className="btn">Register</button></form></div>);
+}

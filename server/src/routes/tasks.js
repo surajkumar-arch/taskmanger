@@ -1,0 +1,4 @@
+
+import express from 'express'; import multer from 'multer'; import requireAuth from '../middlewares/auth.js'; import { listTasks, createTask, getTask, updateTask, deleteTask, uploadFiles } from '../controllers/taskController.js'; import path from 'path'; import { fileURLToPath } from 'url';
+const router = express.Router(); const __filename = fileURLToPath(import.meta.url); const __dirname = path.dirname(__filename); const storage = multer.diskStorage({ destination: (req,file,cb)=> cb(null, path.join(__dirname,'..','..','uploads')), filename: (req,file,cb)=> cb(null, Date.now() + '-' + file.originalname.replace(/\s+/g,'-')) }); const upload = multer({ storage });
+router.use(requireAuth); router.get('/', listTasks); router.post('/', upload.array('attachments',6), createTask); router.post('/upload', upload.array('files',6), uploadFiles); router.get('/:id', getTask); router.put('/:id', updateTask); router.delete('/:id', deleteTask); export default router;

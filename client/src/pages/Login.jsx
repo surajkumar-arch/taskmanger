@@ -1,0 +1,7 @@
+
+import React,{useState} from 'react'; import api from '../services/http'; import { useAuth } from '../services/auth'; import { useNavigate, Link } from 'react-router-dom';
+export default function Login(){ const nav = useNavigate(); const { login } = useAuth(); const [email,setEmail]=useState('admin@example.com'), [password,setPassword]=useState('password123'), [err,setErr]=useState('');
+  const submit=async e=>{ e.preventDefault(); try{ const r = await api.post('/auth/login',{ email,password }); login(r.data.token, r.data.user); nav('/'); }catch(e){ setErr(e.response?.data?.message || 'Login failed'); } };
+  const google = async ()=>{ try{ const r = await api.post('/auth/google', { googleToken: 'demo-'+Math.random().toString(36).slice(2,8) }); login(r.data.token, r.data.user); nav('/'); }catch(e){ setErr('Google failed'); } };
+  return (<div className="card" style={{maxWidth:420,margin:'40px auto'}}><h3>Login</h3>{err && <div style={{color:'red'}}>{err}</div>}<form onSubmit={submit} style={{display:'grid',gap:8}}><input className="input" value={email} onChange={e=>setEmail(e.target.value)} /><input className="input" type="password" value={password} onChange={e=>setPassword(e.target.value)} /><button className="btn" type="submit">Login</button></form><div style={{marginTop:8}}><button className="btn" onClick={google}>Login with Google (demo)</button><div style={{marginTop:8}}><Link to="/forgot">Forgot password?</Link></div></div></div>);
+}
